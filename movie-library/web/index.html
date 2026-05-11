@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f0f13">
+    <title>My Movie Library</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>&#127902; My Movies</h1>
+    <input type="search" id="search-box" placeholder="Search titles..." autocomplete="off" aria-label="Search movies">
+    <button id="add-btn" onclick="openAddModal()">+ Add Movie</button>
+</header>
+
+<nav id="filter-bar" aria-label="Filter by platform">
+    <button class="filter-btn active" data-platform="all">All</button>
+    <button class="filter-btn" data-platform="netflix">Netflix</button>
+    <button class="filter-btn" data-platform="amazon">Amazon Prime</button>
+    <button class="filter-btn" data-platform="google">Google Play</button>
+    <button class="filter-btn" data-platform="onedrive">OneDrive</button>
+    <button class="filter-btn" data-platform="dropbox">Dropbox</button>
+</nav>
+
+<main>
+    <div id="movie-grid" role="list" aria-label="Movie library"></div>
+</main>
+
+<!-- Add / Edit modal -->
+<div id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title"
+     onclick="if(event.target===this)closeModal()">
+    <div class="modal">
+        <h2 id="modal-title">Add Movie</h2>
+        <form id="movie-form" onsubmit="submitMovieForm(event)">
+            <input type="hidden" id="edit-id">
+
+            <div class="form-field">
+                <label for="f-title">Title *</label>
+                <input type="text" id="f-title" placeholder="e.g. The Dark Knight" required>
+            </div>
+
+            <div class="form-field">
+                <label for="f-year">Year</label>
+                <input type="number" id="f-year" placeholder="e.g. 2008" min="1888" max="2099">
+            </div>
+
+            <div class="form-field">
+                <label for="f-platform">Platform *</label>
+                <select id="f-platform" required>
+                    <option value="">— select —</option>
+                    <option value="netflix">Netflix</option>
+                    <option value="amazon">Amazon Prime</option>
+                    <option value="google">Google Play</option>
+                    <option value="onedrive">OneDrive</option>
+                    <option value="dropbox">Dropbox</option>
+                </select>
+            </div>
+
+            <div class="form-field">
+                <label for="f-url">Watch URL (optional)</label>
+                <input type="url" id="f-url" placeholder="https://...">
+            </div>
+
+            <div class="form-field">
+                <label for="f-notes">Notes (optional)</label>
+                <textarea id="f-notes" placeholder="e.g. Director's cut, 4K version…"></textarea>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="btn-secondary" onclick="closeModal()">Cancel</button>
+                <button type="button" class="btn-secondary" id="save-draft-btn" onclick="submitMovieForm(event, true)">Save Draft</button>
+                <button type="submit" class="btn-primary" id="form-submit-btn">Add Movie</button>
+            </div>
+        </form>
+
+        <!-- CSV import section (visible only on Add, not Edit) -->
+        <div id="csv-section">
+            <hr style="border-color:var(--border);margin:24px 0">
+            <h3 style="font-size:0.95rem;color:var(--text-muted);margin-bottom:12px">Or import multiple movies via CSV</h3>
+            <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:8px">
+                Format: <code style="background:var(--surface2);padding:2px 6px;border-radius:4px">title,year,platform,url,notes</code>
+            </p>
+            <textarea id="csv-area" placeholder="The Crown,2016,netflix,,&#10;Interstellar,2014,amazon,https://...,4K"></textarea>
+            <div class="form-actions" style="margin-top:12px">
+                <button type="button" class="btn-secondary" onclick="downloadSampleCSV()">Download sample</button>
+                <button type="button" class="btn-primary" onclick="importCSV()">Import CSV</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Video player overlay -->
+<div id="player-overlay" role="dialog" aria-modal="true" aria-label="Video player">
+    <button id="player-close" onclick="closePlayer()" aria-label="Close player">&#x2715;</button>
+    <video id="video-el" controls autoplay></video>
+    <div id="player-title"></div>
+</div>
+
+<!-- Toast notification -->
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

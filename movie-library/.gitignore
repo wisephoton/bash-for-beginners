@@ -1,0 +1,12 @@
+# OAuth tokens — NEVER commit these
+tokens/
+
+# Local data — personal catalog and config
+data/
+
+# Environment secrets
+.env
+
+# OS noise
+.DS_Store
+Thumbs.db
